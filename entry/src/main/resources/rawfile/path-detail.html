@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HarmonyOS介绍 - 学习路径详情</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #1d4ed8;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: rgba(29, 78, 216, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(29, 78, 216, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: #4b5563;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .action-btn.primary {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: #1e40af;
+        }
+
+        .path-header {
+            background: linear-gradient(120deg, #1a56db 0%, #0e2e6e 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .path-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 1;
+        }
+
+        .path-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .path-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .progress-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+            border-radius: 6px;
+            width: 60%;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        .lessons-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #1a3a7e;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #1a56db;
+            border-radius: 2px;
+        }
+
+        .lesson-list {
+            list-style: none;
+        }
+
+        .lesson-item {
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .lesson-item:hover {
+            border-color: #3b82f6;
+            background: #f0f7ff;
+            transform: translateX(5px);
+        }
+
+        .lesson-item.completed {
+            background: #f0fdf4;
+            border-color: #10b981;
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .lesson-number {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .number-circle {
+            width: 32px;
+            height: 32px;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #1d4ed8;
+        }
+
+        .lesson-item.completed .number-circle {
+            background: #d1fae5;
+            color: #10b981;
+        }
+
+        .lesson-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .lesson-duration {
+            color: #6b7280;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lesson-description {
+            color: #4b5563;
+            padding-left: 42px;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-badge.not-started {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .status-badge.completed {
+            background: #f0fdf4;
+            color: #10b981;
+        }
+
+        .resources-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+        }
+
+        .resource-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .resource-item {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .resource-item:hover {
+            border-color: #3b82f6;
+            background: #f0f7ff;
+        }
+
+        .resource-icon {
+            width: 40px;
+            height: 40px;
+            background: #dbeafe;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1d4ed8;
+            font-size: 1.2rem;
+        }
+
+        .resource-info {
+            flex-grow: 1;
+        }
+
+        .resource-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .resource-meta {
+            color: #6b7280;
+            font-size: 0.85rem;
+            display: flex;
+            gap: 15px;
+        }
+
+        .download-btn {
+            background: none;
+            border: none;
+            color: #1d4ed8;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            color: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        .instructor-card {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .instructor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(120deg, #3b82f6 0%, #1d4ed8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .instructor-info {
+            flex-grow: 1;
+        }
+
+        .instructor-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .instructor-title {
+            color: #4b5563;
+            margin-bottom: 15px;
+        }
+
+        .instructor-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+
+            .path-title {
+                font-size: 2rem;
+            }
+
+            .header-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-bar">
+        <a href="#" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            返回学习路径
+        </a>
+        <div class="actions">
+            <button class="action-btn">
+                <i class="far fa-bookmark"></i>
+                收藏
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-share-alt"></i>
+                分享
+            </button>
+            <button class="action-btn primary">
+                <i class="fas fa-play"></i>
+                继续学习
+            </button>
+        </div>
+    </div>
+
+    <div class="path-header">
+        <div class="header-content">
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-road"></i>
+                    <span>学习路径1</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <span>预计学习时长 30分钟</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-book"></i>
+                    <span>3个课程</span>
+                </div>
+            </div>
+
+            <h1 class="path-title">HarmonyOS介绍</h1>
+            <p class="path-subtitle">初识HarmonyOS特性，开启HarmonyOS学习之旅，了解分布式架构与系统能力，掌握系统核心概念。</p>
+
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 60%"></div>
+            </div>
+            <div class="progress-info">
+                <span>当前进度: 60%</span>
+                <span>已完成 2/3 个课程</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-container">
+        <div class="lessons-section">
+            <h2 class="section-title">课程内容</h2>
+
+            <ul class="lesson-list">
+                <!-- 课程1 -->
+                <li class="lesson-item completed">
+                    <div class="lesson-header">
+                        <div class="lesson-number">
+                            <div class="number-circle">1</div>
+                            <h3 class="lesson-title">HarmonyOS概述</h3>
+                        </div>
+                        <div class="lesson-duration">
+                            <i class="far fa-clock"></i>
+                            <span>12分钟</span>
+                        </div>
+                    </div>
+                    <p class="lesson-description">了解HarmonyOS的设计理念、系统架构和核心特性，包括分布式能力、一次开发多端部署等。</p>
+                    <div class="status-badge completed">已完成</div>
+                </li>
+
+                <!-- 课程2 -->
+                <li class="lesson-item completed">
+                    <div class="lesson-header">
+                        <div class="lesson-number">
+                            <div class="number-circle">2</div>
+                            <h3 class="lesson-title">技术架构解析</h3>
+                        </div>
+                        <div class="lesson-duration">
+                            <i class="far fa-clock"></i>
+                            <span>10分钟</span>
+                        </div>
+                    </div>
+                    <p class="lesson-description">深入解析HarmonyOS的分层架构，包括内核层、系统服务层、框架层和应用层。</p>
+                    <div class="status-badge completed">已完成</div>
+                </li>
+
+                <!-- 课程3 -->
+                <li class="lesson-item">
+                    <div class="lesson-header">
+                        <div class="lesson-number">
+                            <div class="number-circle">3</div>
+                            <h3 class="lesson-title">分布式能力实践</h3>
+                        </div>
+                        <div class="lesson-duration">
+                            <i class="far fa-clock"></i>
+                            <span>8分钟</span>
+                        </div>
+                    </div>
+                    <p class="lesson-description">学习HarmonyOS的分布式软总线、分布式数据管理和分布式任务调度技术。</p>
+                    <div class="status-badge not-started">未开始</div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="resources-section">
+            <h2 class="section-title">学习资源</h2>
+
+            <ul class="resource-list">
+                <li class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="resource-info">
+                        <div class="resource-title">HarmonyOS架构白皮书</div>
+                        <div class="resource-meta">
+                            <span>PDF文档</span>
+                            <span>2.4 MB</span>
+                        </div>
+                    </div>
+                    <button class="download-btn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </li>
+
+                <li class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="resource-info">
+                        <div class="resource-title">示例代码集</div>
+                        <div class="resource-meta">
+                            <span>ZIP压缩包</span>
+                            <span>1.1 MB</span>
+                        </div>
+                    </div>
+                    <button class="download-btn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </li>
+
+                <li class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="resource-info">
+                        <div class="resource-title">分布式能力演示视频</div>
+                        <div class="resource-meta">
+                            <span>MP4视频</span>
+                            <span>24.8 MB</span>
+                        </div>
+                    </div>
+                    <button class="download-btn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </li>
+
+                <li class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="resource-info">
+                        <div class="resource-title">开发指南与API参考</div>
+                        <div class="resource-meta">
+                            <span>HTML文档</span>
+                            <span>在线访问</span>
+                        </div>
+                    </div>
+                    <button class="download-btn">
+                        <i class="fas fa-external-link-alt"></i>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="instructor-card">
+                <div class="instructor-avatar">张</div>
+                <div class="instructor-info">
+                    <h3 class="instructor-name">张明</h3>
+                    <p class="instructor-title">首席技术专家 | HarmonyOS布道师</p>
+                    <div class="instructor-stats">
+                        <div class="stat">
+                            <div class="stat-value">8年</div>
+                            <div class="stat-label">开发经验</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">课程</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">9.8</div>
+                            <div class="stat-label">评分</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 课程项点击事件
+    document.querySelectorAll('.lesson-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const title = this.querySelector('.lesson-title').textContent;
+            alert(`即将开始学习: "${title}"`);
+            // 实际项目中这里应该是打开课程视频/内容
+        });
+    });
+
+    // 下载按钮事件
+    document.querySelectorAll('.download-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const resource = this.closest('.resource-item');
+            const title = resource.querySelector('.resource-title').textContent;
+            alert(`开始下载: "${title}"`);
+        });
+    });
+
+    // 继续学习按钮
+    document.querySelector('.action-btn.primary').addEventListener('click', function() {
+        alert('继续学习下一课: "分布式能力实践"');
+    });
+</script>
+</body>
+</html>

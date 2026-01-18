@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HarmonyOS第一课 - 学习路径</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(120deg, #1a56db 0%, #0e2e6e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .course-info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: white;
+            color: #1a56db;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab.active {
+            background: #1a56db;
+            color: white;
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin: 30px 0 20px;
+            color: #1a3a7e;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #1a56db;
+            border-radius: 2px;
+        }
+
+        .learning-paths {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .path-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .path-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(120deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .path-number {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .status.learning {
+            background: #10b981;
+        }
+
+        .status.not-started {
+            background: #ef4444;
+        }
+
+        .path-title {
+            font-size: 1.4rem;
+            margin: 15px 0 8px;
+            font-weight: 700;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .path-subtitle {
+            color: #4b5563;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .path-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #e5e7eb;
+            font-size: 0.95rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4b5563;
+        }
+
+        .progress-container {
+            margin: 15px 0;
+            background: #e5e7eb;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+            border-radius: 4px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #1d4ed8;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        .btn i {
+            margin-left: 8px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .learning-paths {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="header-content">
+            <h1>HarmonyOS第一课</h1>
+            <p class="subtitle">通过循序渐进的学习路径，无经验和有经验的开发者都可以轻松掌握ArkTS语言声明式开发范式，体验更简洁、更友好的HarmonyOS应用开发旅程。</p>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <span>预计学习时长 29小时 45分钟</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>在学人数 850,423</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-bookmark"></i>
+                    <span>已收藏</span>
+                </div>
+            </div>
+
+            <div class="course-info">
+                阶段 4 &nbsp;&nbsp;|&nbsp;&nbsp; 课程 31
+            </div>
+        </div>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active">基础课程</div>
+        <div class="tab">中级课程</div>
+        <div class="tab">高级课程</div>
+        <div class="tab">项目实战</div>
+    </div>
+
+    <h2 class="section-title">基础课程</h2>
+    <div class="learning-paths">
+        <!-- 学习路径1 -->
+        <div class="path-card">
+            <div class="card-header">
+                <div class="path-number">
+                    <span>学习路径1</span>
+                    <span class="status learning">学习至60%</span>
+                </div>
+                <h3 class="path-title">HarmonyOS介绍</h3>
+            </div>
+            <div class="card-content">
+                <span class="category">基础概念</span>
+                <p class="path-subtitle">初识HarmonyOS特性，开启HarmonyOS学习之旅，了解分布式架构与系统能力。</p>
+
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: 60%"></div>
+                </div>
+
+                <div class="path-details">
+                    <div class="detail-item">
+                        <i class="far fa-clock"></i>
+                        <span>30分钟</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="far fa-bookmark"></i>
+                        <span>3个课程</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn">继续学习 <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- 学习路径2 -->
+        <div class="path-card">
+            <div class="card-header">
+                <div class="path-number">
+                    <span>学习路径2</span>
+                    <span class="status not-started">未学习</span>
+                </div>
+                <h3 class="path-title">DevEco Studio的使用</h3>
+            </div>
+            <div class="card-content">
+                <span class="category">开发环境</span>
+                <p class="path-subtitle">安装体验DevEco Studio，运行您的第一个HarmonyOS应用，掌握开发工具核心功能。</p>
+
+                <div class="path-details">
+                    <div class="detail-item">
+                        <i class="far fa-clock"></i>
+                        <span>60分钟</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="far fa-bookmark"></i>
+                        <span>6个课程</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn">开始学习 <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+
+        <!-- 学习路径3 -->
+        <div class="path-card">
+            <div class="card-header">
+                <div class="path-number">
+                    <span>学习路径3</span>
+                    <span class="status not-started">未学习</span>
+                </div>
+                <h3 class="path-title">ArkTS语法介绍</h3>
+            </div>
+            <div class="card-content">
+                <span class="category">编程语言</span>
+                <p class="path-subtitle">掌握基于TS扩展的ArkTS语言，以接近自然语义的编程方式快速构建应用界面。</p>
+
+                <div class="path-details">
+                    <div class="detail-item">
+                        <i class="far fa-clock"></i>
+                        <span>60分钟</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="far fa-bookmark"></i>
+                        <span>2个课程</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn">开始学习 <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+
+        <!-- 学习路径4 -->
+        <div class="path-card">
+            <div class="card-header">
+                <div class="path-number">
+                    <span>学习路径4</span>
+                    <span class="status learning">学习至10%</span>
+                </div>
+                <h3 class="path-title">应用程序框架基础</h3>
+            </div>
+            <div class="card-content">
+                <span class="category">应用开发</span>
+                <p class="path-subtitle">从应用入口开始，了解用户如何与应用交互，理解应用生命周期和UI组件。</p>
+
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: 10%"></div>
+                </div>
+
+                <div class="path-details">
+                    <div class="detail-item">
+                        <i class="far fa-clock"></i>
+                        <span>45分钟</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="far fa-bookmark"></i>
+                        <span>2个课程</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn">继续学习 <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">中级课程</h2>
+    <div class="learning-paths">
+        <!-- 学习路径5 -->
+        <div class="path-card">
+            <div class="card-header">
+                <div class="path-number">
+                    <span>学习路径5</span>
+                    <span class="status not-started">未学习</span>
+                </div>
+                <h3 class="path-title">从简单的页面开始</h3>
+            </div>
+            <div class="card-content">
+                <span class="category">UI开发</span>
+                <p class="path-subtitle">了解基础组件、常用容器，并学习如何构建简单的页面布局与交互。</p>
+
+                <div class="path-details">
+                    <div class="detail-item">
+                        <i class="far fa-clock"></i>
+                        <span>90分钟</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="far fa-bookmark"></i>
+                        <span>4个课程</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn">开始学习 <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+
+        <!-- 学习路径6 -->
+        <div class="path-card">
+            <div class="card-header">
+                <div class="path-number">
+                    <span>学习路径6</span>
+                    <span class="status not-started">未学习</span>
+                </div>
+                <h3 class="path-title">构建更加丰富的页面</h3>
+            </div>
+            <div class="card-content">
+                <span class="category">UI开发</span>
+                <p class="path-subtitle">了解组件状态管理，学习常用组件以构建更加丰富和动态的用户界面。</p>
+
+                <div class="path-details">
+                    <div class="detail-item">
+                        <i class="far fa-clock"></i>
+                        <span>90分钟</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="far fa-bookmark"></i>
+                        <span>4个课程</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn">开始学习 <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+
+        <!-- 学习路径7 -->
+        <div class="path-card">
+            <div class="card-header">
+                <div class="path-number">
+                    <span>学习路径7</span>
+                    <span class="status not-started">未学习</span>
+                </div>
+                <h3 class="path-title">从网络获取数据</h3>
+            </div>
+            <div class="card-content">
+                <span class="category">网络通信</span>
+                <p class="path-subtitle">了解如何使用HTTP从网络获取数据，构建一个从网络加载内容的应用程序。</p>
+
+                <div class="path-details">
+                    <div class="detail-item">
+                        <i class="far fa-clock"></i>
+                        <span>75分钟</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="far fa-bookmark"></i>
+                        <span>3个课程</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn">开始学习 <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+
+        <!-- 学习路径8 -->
+        <div class="path-card">
+            <div class="card-header">
+                <div class="path-number">
+                    <span>学习路径8</span>
+                    <span class="status not-started">未学习</span>
+                </div>
+                <h3 class="path-title">保存应用数据</h3>
+            </div>
+            <div class="card-content">
+                <span class="category">数据存储</span>
+                <p class="path-subtitle">存储应用的常用配置，实现数据的持久化保存，支持本地数据库与轻量存储。</p>
+
+                <div class="path-details">
+                    <div class="detail-item">
+                        <i class="far fa-clock"></i>
+                        <span>60分钟</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="far fa-bookmark"></i>
+                        <span>3个课程</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn">开始学习 <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 为标签添加交互效果
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // 为卡片添加点击效果
+    document.querySelectorAll('.path-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+            // 排除按钮点击
+            if (e.target.tagName === 'A' || e.target.tagName === 'I') return;
+
+            const title = this.querySelector('.path-title').textContent;
+<!--            alert(`即将跳转到 "${title}" 的详情页面`);-->
+            window.location.href = 'path-detail.html';
+        });
+    });
+</script>
+</body>
+</html>
